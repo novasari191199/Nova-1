@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#243b70">
+  <title>Diagnostik Bercabang — Aljabar & Fungsi Kuadrat</title>
+  <style>
+    :root{--ink:#17233d;--muted:#65718a;--brand:#304f91;--brand2:#496bb4;--bg:#f3f6fc;--line:#dce3f0;--good:#16794b;--bad:#b33c48;--soft:#eaf0fc;--white:#fff}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:linear-gradient(120deg,#1e315f,#3c5e9f);color:white;padding:24px 18px}
+    .head-inner,main,footer{max-width:850px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}h1{font-size:clamp(1.45rem,4vw,2.15rem);line-height:1.2;margin:7px 0}.subtitle{opacity:.9;margin:0}.developer{font-size:.82rem;margin-top:14px;opacity:.85}
+    main{padding:22px 14px 42px}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,28px);box-shadow:0 8px 28px #253d6a0a;margin-bottom:16px}
+    h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 9px}.muted{color:var(--muted)}.small{font-size:.88rem}.progress{height:8px;background:#e8edf6;border-radius:20px;overflow:hidden;margin:15px 0}.progress>span{display:block;height:100%;background:var(--brand2);width:0;transition:width .2s}
+    .question{font-size:1.07rem;font-weight:650;margin:14px 0}.math{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.13em;letter-spacing:.01em;white-space:normal}.math-block{display:block;text-align:center;margin:13px 0;padding:12px 8px;background:#f7f9fe;border-radius:10px;overflow-wrap:anywhere;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.2rem}
+    .options{display:grid;gap:10px;margin-top:15px}.option{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.15s}.option:hover{border-color:#8299c7;background:#f8faff}.option:has(input:checked){border-color:var(--brand2);background:var(--soft)}.option input{margin-top:5px;accent-color:var(--brand)}
+    button{border:0;border-radius:11px;padding:12px 18px;background:var(--brand);color:white;font:inherit;font-weight:650;cursor:pointer}button:hover{background:#243e79}button:disabled{opacity:.45;cursor:not-allowed}.button-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}.secondary{background:#e9eef8;color:var(--ink)}.secondary:hover{background:#dce5f5}
+    .notice{padding:13px 15px;border-radius:12px;background:#fff5e8;border:1px solid #f1d6aa;margin:12px 0}.feedback{padding:12px 14px;border-radius:12px;margin-top:12px}.correct{background:#eaf7f0;color:#145b3a}.incorrect{background:#fff0f0;color:#8d2b35}.tag{display:inline-block;background:#edf1f8;color:#33496f;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:700;margin-right:5px}.result-code{display:block;padding:15px;background:#14264c;color:#fff;border-radius:12px;font:600 .95rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.exercise{border:1px solid var(--line);border-radius:13px;padding:15px;margin:13px 0}.hidden{display:none!important}.step-label{font-size:.82rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.07em}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#edf1f8;font-size:.82rem;font-weight:700}
+    footer{padding:0 16px 25px;color:var(--muted);font-size:.82rem;text-align:center}
+    @media(max-width:560px){header{padding:21px 16px}.two-col{grid-template-columns:1fr}.button-row{justify-content:stretch}.button-row button{flex:1}main{padding:15px 11px 30px}.panel{border-radius:14px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="eyebrow">Asesmen awal · Matematika</div>
+    <h1>Tes Diagnostik Bercabang</h1>
+    <p class="subtitle">Prasyarat aljabar dan konsep awal fungsi kuadrat</p>
+    <div class="developer">Pengembang konten: [Isi nama pengembang] · [Isi institusi]</div>
+  </div>
+</header>
+<main>
+  <section id="intro" class="panel">
+    <span class="step-label">Petunjuk pengerjaan</span>
+    <h2>Kenali kesiapan belajarmu</h2>
+    <p>Kerjakan tiga soal berikut secara mandiri. Pilih satu jawaban yang paling tepat pada setiap soal. Setelah soal terakhir, sistem akan menentukan jalur belajar berdasarkan skor dan pola jawabanmu.</p>
+    <div class="notice small">Setiap soal bernilai 1 untuk jawaban benar dan 0 untuk jawaban salah. Bacalah bentuk aljabar dengan teliti, terutama tanda operasi dan pangkat.</div>
+    <button id="startBtn">Mulai tes</button>
+  </section>
+
+  <section id="quiz" class="panel hidden" aria-live="polite">
+    <div class="step-label" id="questionStep">Soal 1 dari 3</div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="questionContent"></div>
+    <div class="button-row"><button id="nextBtn" disabled>Soal berikutnya</button></div>
+  </section>
+
+  <section id="misconceptions" class="panel hidden">
+    <span class="step-label">Umpan balik diagnostik</span>
+    <h2>Kenali bagian yang perlu diperkuat</h2>
+    <p class="muted">Berikut umpan balik berdasarkan pilihan jawabanmu. Kesalahan adalah petunjuk tentang konsep yang perlu dilatih, bukan kegagalan.</p>
+    <div id="misconceptionList"></div>
+    <div class="button-row"><button id="toBranchBtn">Lanjut ke materi cabang</button></div>
+  </section>
+
+  <section id="branch" class="panel hidden">
+    <span class="step-label">Jalur belajarmu</span>
+    <div id="branchContent"></div>
+    <div class="button-row"><button id="toExercisesBtn">Mulai latihan</button></div>
+  </section>
+
+  <section id="practice" class="panel hidden">
+    <span class="step-label">Latihan dan umpan balik langsung</span>
+    <h2 id="practiceTitle">Coba dua latihan</h2>
+    <div id="exerciseList"></div>
+    <div class="button-row"><button id="finishBtn" disabled>Lihat hasil</button></div>
+  </section>
+
+  <section id="final" class="panel hidden">
+    <span class="step-label">Hasil diagnostik</span>
+    <h2>Hasil belajarmu</h2>
+    <div id="finalSummary"></div>
+    <h3 style="margin-top:20px">Kode hasil</h3>
+    <code id="resultCode" class="result-code"></code>
+    <p class="small muted">Simpan kode ini jika diperlukan untuk dokumentasi hasil tes.</p>
+    <div class="button-row"><button id="retryBtn" class="secondary">Cek ulang</button></div>
+  </section>
+</main>
+<footer>Media diagnostik pembelajaran matematika · Materi dibatasi pada lingkup aljabar.</footer>
+
+<script>
+// ============================================================
+// OBJEK KONFIGURASI UTAMA: soal, pemetaan miskonsepsi, cabang,
+// dan latihan disimpan bersama agar mudah diperbarui.
+// ============================================================
+const CONFIG = {
+  questions: [
+    {
+      id: "Q1", topic: "Operasi bentuk aljabar",
+      prompt: "Hasil penyederhanaan dari bentuk aljabar berikut adalah:",
+      equation: "3x + 2x − 4 + 7",
+      options: [
+        { text: "5x + 3", correct: true },
+        { text: "5x + 11", misconception: "M1" },
+        { text: "5x − 3", misconception: "M2" },
+        { text: "6x + 3", misconception: "M3" }
+      ],
+      explanation: "Gabungkan suku sejenis: 3x + 2x = 5x dan −4 + 7 = 3. Jadi, hasilnya 5x + 3."
+    },
+    {
+      id: "Q2", topic: "Substitusi nilai variabel",
+      prompt: "Diketahui fungsi aljabar berikut. Jika x = 2, berapakah nilai f(2)?",
+      equation: "f(x) = 2x² − 3x + 1",
+      options: [
+        { text: "3", correct: true },
+        { text: "5", misconception: "M4" },
+        { text: "7", misconception: "M5" },
+        { text: "9", misconception: "M6" }
+      ],
+      explanation: "Substitusikan x = 2: f(2) = 2(2)² − 3(2) + 1 = 8 − 6 + 1 = 3."
+    },
+    {
+      id: "Q3", topic: "Mengenali bentuk fungsi kuadrat",
+      prompt: "Di antara bentuk aljabar berikut, manakah yang merupakan fungsi kuadrat?",
+      equation: "Bentuk umum: f(x) = ax² + bx + c, dengan a ≠ 0",
+      options: [
+        { text: "f(x) = 3x + 5", misconception: "M7" },
+        { text: "f(x) = 2x² − 4x + 1", correct: true },
+        { text: "f(x) = 5x³ − 2x + 4", misconception: "M8" },
+        { text: "f(x) = 4/x + 2", misconception: "M9" }
+      ],
+      explanation: "Fungsi kuadrat memiliki pangkat tertinggi variabel 2 dan koefisien x² tidak nol. Bentuk yang sesuai adalah f(x) = 2x² − 4x + 1."
+    }
+  ],
+  misconceptionFeedback: {
+    M1: "M1 · Tanda bilangan: periksa kembali operasi −4 + 7. Bilangan negatif dan positif dijumlahkan dengan memperhatikan tandanya.",
+    M2: "M2 · Operasi bilangan bulat: saat menghitung −4 + 7, tentukan selisih nilai mutlaknya dan gunakan tanda bilangan yang nilai mutlaknya lebih besar.",
+    M3: "M3 · Koefisien suku sejenis: 3x + 2x berarti (3 + 2)x. Koefisiennya dijumlahkan, sedangkan variabel x tetap.",
+    M4: "M4 · Substitusi: gantilah setiap x dengan 2, lalu hitung setiap perkalian dan penjumlahan/pengurangan dengan teliti.",
+    M5: "M5 · Urutan operasi: hitung pangkat terlebih dahulu, kemudian perkalian, lalu penjumlahan atau pengurangan.",
+    M6: "M6 · Perkalian dan tanda: perhatikan bahwa 2(2)² = 8 dan −3(2) = −6. Tanda negatif tetap melekat pada hasil perkalian tersebut.",
+    M7: "M7 · Pangkat tertinggi: bentuk 3x + 5 memiliki pangkat tertinggi 1, sehingga bukan fungsi kuadrat.",
+    M8: "M8 · Derajat bentuk aljabar: bentuk dengan pangkat tertinggi 3 bukan fungsi kuadrat, melainkan bentuk berderajat tiga.",
+    M9: "M9 · Variabel pada penyebut: bentuk 4/x + 2 tidak sesuai dengan bentuk umum fungsi kuadrat ax² + bx + c."
+  },
+  branches: {
+    A: {
+      name: "Cabang A — Penguatan",
+      intro: "Kita perkuat kembali dasar-dasar aljabar. Fokus pada suku sejenis, operasi bilangan, substitusi, dan mengenali pangkat variabel.",
+      lesson: [
+        "Suku sejenis memiliki variabel dan pangkat variabel yang sama. Contoh: 3x + 2x = 5x.",
+        "Saat substitusi, ganti variabel dengan nilai yang diketahui. Contoh: jika x = 2, maka 3x + 1 = 3(2) + 1 = 7.",
+        "Bentuk fungsi kuadrat adalah f(x) = ax² + bx + c, dengan a ≠ 0. Pangkat tertinggi variabelnya adalah 2."
+      ],
+      exercises: [
+        { prompt: "Sederhanakan 4a + 3a − 2.", options: ["7a − 2", "7a + 2", "12a − 2"], answer: 0, feedback: "Benar. 4a + 3a = 7a, sedangkan −2 tetap, sehingga hasilnya 7a − 2." },
+        { prompt: "Jika g(x) = x² + 2x dan x = 3, nilai g(3) adalah ....", options: ["9", "15", "18"], answer: 1, feedback: "Benar. g(3) = 3² + 2(3) = 9 + 6 = 15." }
+      ]
+    },
+    B: {
+      name: "Cabang B — Reguler",
+      intro: "Kamu sudah memiliki sebagian besar prasyarat. Perkuat ketelitian operasi dan substitusi, lalu identifikasi unsur pada fungsi kuadrat.",
+      lesson: [
+        "Dalam bentuk ax² + bx + c, a adalah koefisien x², b adalah koefisien x, dan c adalah konstanta.",
+        "Contoh: pada f(x) = 3x² − 5x + 2, diperoleh a = 3, b = −5, dan c = 2.",
+        "Koefisien a tidak boleh nol karena jika a = 0, pangkat tertinggi bentuk tersebut bukan 2."
+      ],
+      exercises: [
+        { prompt: "Pada f(x) = 4x² − 3x + 7, nilai a, b, dan c berturut-turut adalah ....", options: ["4, −3, 7", "4, 3, 7", "−3, 4, 7"], answer: 0, feedback: "Tepat. Koefisien x² adalah 4, koefisien x adalah −3, dan konstantanya 7." },
+        { prompt: "Jika h(x) = 2x² + x − 1, nilai h(2) adalah ....", options: ["7", "9", "11"], answer: 1, feedback: "Tepat. h(2) = 2(2²) + 2 − 1 = 8 + 2 − 1 = 9." }
+      ]
+    },
+    C: {
+      name: "Cabang C — Pengayaan",
+      intro: "Kamu siap mengerjakan tantangan lanjutan. Gunakan pemahaman bentuk umum fungsi kuadrat untuk menganalisis koefisien dan nilai fungsi.",
+      lesson: [
+        "Bentuk umum fungsi kuadrat adalah f(x) = ax² + bx + c dengan a ≠ 0.",
+        "Tanda dan nilai koefisien dapat berbeda. Contoh: f(x) = −2x² + 6x − 4 memiliki a = −2, b = 6, dan c = −4.",
+        "Nilai fungsi diperoleh dengan mengganti x menggunakan nilai yang diberikan, kemudian mengikuti urutan operasi."
+      ],
+      exercises: [
+        { prompt: "Diketahui p(x) = −2x² + 5x + 3. Nilai p(2) adalah ....", options: ["−5", "5", "15"], answer: 1, feedback: "Benar. p(2) = −2(2²) + 5(2) + 3 = −8 + 10 + 3 = 5." },
+        { prompt: "Manakah bentuk yang merupakan fungsi kuadrat dengan a = 3, b = −2, dan c = 5?", options: ["3x² − 2x + 5", "3x − 2x² + 5", "−2x² + 3x + 5"], answer: 0, feedback: "Tepat. Koefisien x² adalah 3, koefisien x adalah −2, dan konstanta 5." }
+      ]
+    }
+  }
+};
+
+// Status aplikasi dan jawaban pengguna.
+let answers = [];
+let currentQuestion = 0;
+let score = 0;
+let foundCodes = [];
+let activeBranch = "A";
+let exerciseResults = [];
+let isRetake = false;
+
+const $ = (id) => document.getElementById(id);
+const screens = ["intro", "quiz", "misconceptions", "branch", "practice", "final"];
+function showScreen(id) { screens.forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo({top:0,behavior:"smooth"}); }
+function escapeHTML(value) { return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+
+// Memulai tes baru atau tes ulang.
+function startQuiz(retake = false) {
+  isRetake = retake; answers = []; currentQuestion = 0;
+  $("nextBtn").textContent = "Soal berikutnya";
+  renderQuestion(); showScreen("quiz");
+}
+
+// Menampilkan soal dan empat pilihan jawaban.
+function renderQuestion() {
+  const q = CONFIG.questions[currentQuestion];
+  $("questionStep").textContent = `Soal ${currentQuestion + 1} dari ${CONFIG.questions.length} · ${q.topic}`;
+  $("progressBar").style.width = `${(currentQuestion / CONFIG.questions.length) * 100}%`;
+  const selected = answers[currentQuestion];
+  $("questionContent").innerHTML = `
+    <div class="question">${escapeHTML(q.prompt)}</div>
+    <div class="math-block">${escapeHTML(q.equation)}</div>
+    <div class="options">${q.options.map((o,i)=>`
+      <label class="option"><input type="radio" name="answer" value="${i}" ${selected === i ? "checked" : ""}>
+      <span><strong>${String.fromCharCode(65+i)}.</strong> <span class="math">${escapeHTML(o.text)}</span></span></label>`).join("")}</div>`;
+  $("nextBtn").disabled = selected === undefined;
+  $("nextBtn").textContent = currentQuestion === CONFIG.questions.length - 1 ? "Selesaikan tes" : "Soal berikutnya";
+  document.querySelectorAll('input[name="answer"]').forEach(input => input.addEventListener("change", e => {
+    answers[currentQuestion] = Number(e.target.value); $("nextBtn").disabled = false;
+  }));
+}
+
+// Menilai jawaban dan menentukan cabang berdasarkan skor.
+function evaluateDiagnostic() {
+  score = 0; foundCodes = [];
+  CONFIG.questions.forEach((q,i) => {
+    const chosen = q.options[answers[i]];
+    if (chosen && chosen.correct) score++;
+    else if (chosen && chosen.misconception) foundCodes.push(chosen.misconception);
+  });
+  foundCodes = [...new Set(foundCodes)];
+  activeBranch = score <= 1 ? "A" : score === 2 ? "B" : "C";
+  renderMisconceptions();
+  showScreen("misconceptions");
+}
+
+// Umpan balik spesifik muncul sebelum materi cabang.
+function renderMisconceptions() {
+  const target = $("misconceptionList");
+  if (!foundCodes.length) {
+    target.innerHTML = `<div class="feedback correct"><strong>Tidak ditemukan pola miskonsepsi dari pilihan jawaban.</strong><br>Semua jawabanmu tepat. Lanjutkan untuk melihat materi sesuai hasil tes.</div>`;
+    return;
+  }
+  target.innerHTML = foundCodes.map(code => `<div class="feedback incorrect"><strong>${code}</strong><br>${escapeHTML(CONFIG.misconceptionFeedback[code])}</div>`).join("");
+}
+
+// Menampilkan penjelasan sesuai cabang yang diperoleh.
+function renderBranch() {
+  const b = CONFIG.branches[activeBranch];
+  $("branchContent").innerHTML = `
+    <div class="two-col" style="margin:12px 0 16px"><div><span class="pill">${b.name}</span></div><div style="text-align:right"><strong>Skor: ${score}/3</strong></div></div>
+    <p>${escapeHTML(b.intro)}</p><h3>Materi singkat</h3>
+    <ol>${b.lesson.map(item=>`<li style="margin:8px 0">${escapeHTML(item).replace(/([a-z]\(x\)|ax² \+ bx \+ c|x²|x = \d+)/g, '<span class="math">$1</span>')}</li>`).join("")}</ol>`;
+}
+
+// Latihan memberi umpan balik langsung setelah siswa memilih jawaban.
+function renderExercises() {
+  exerciseResults = Array(2).fill(null);
+  const exercises = CONFIG.branches[activeBranch].exercises;
+  $("practiceTitle").textContent = `Latihan ${CONFIG.branches[activeBranch].name}`;
+  $("exerciseList").innerHTML = exercises.map((ex,i)=>`
+    <div class="exercise" data-exercise="${i}">
+      <strong>Latihan ${i+1}</strong><p>${escapeHTML(ex.prompt)}</p>
+      <div class="options">${ex.options.map((op,j)=>`<label class="option"><input type="radio" name="exercise${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${escapeHTML(op)}</span></label>`).join("")}</div>
+      <div id="exerciseFeedback${i}" aria-live="polite"></div>
+    </div>`).join("");
+  exercises.forEach((ex,i)=>document.querySelectorAll(`input[name="exercise${i}"]`).forEach(input=>input.addEventListener("change",e=>{
+    const choice = Number(e.target.value); const correct = choice === ex.answer;
+    exerciseResults[i] = correct;
+    const feedback = correct ? ex.feedback : `Belum tepat. Coba periksa kembali konsep dan langkah perhitungannya, lalu pilih jawaban yang paling sesuai.`;
+    $("exerciseFeedback"+i).innerHTML = `<div class="feedback ${correct?"correct":"incorrect"}"><strong>${correct?"Jawaban benar!":"Ayo coba pahami lagi."}</strong><br>${escapeHTML(feedback)}</div>`;
+    $("finishBtn").disabled = exerciseResults.some(v=>v===null);
+  })));
+  $("finishBtn").disabled = true;
+}
+
+// Menyusun kode hasil sesuai format yang diminta.
+function renderFinal() {
+  const codeList = foundCodes.length ? foundCodes.join(",") : "TIDAK_ADA";
+  const result = `KODE|${activeBranch}|${score}|${codeList}`;
+  $("resultCode").textContent = result;
+  $("finalSummary").innerHTML = `<p>Kamu memperoleh <strong>${score} dari 3</strong> jawaban benar dan diarahkan ke <strong>${escapeHTML(CONFIG.branches[activeBranch].name)}</strong>.</p><p class="small muted">Kode miskonsepsi yang muncul: ${foundCodes.length ? foundCodes.join(", ") : "Tidak ada"}.</p>`;
+}
+
+$("startBtn").addEventListener("click",()=>startQuiz(false));
+$("nextBtn").addEventListener("click",()=>{
+  if(answers[currentQuestion]===undefined) return;
+  if(currentQuestion < CONFIG.questions.length-1){currentQuestion++;renderQuestion();}
+  else {$("progressBar").style.width="100%";evaluateDiagnostic();}
+});
+$("toBranchBtn").addEventListener("click",()=>{renderBranch();showScreen("branch");});
+$("toExercisesBtn").addEventListener("click",()=>{renderExercises();showScreen("practice");});
+$("finishBtn").addEventListener("click",()=>{renderFinal();showScreen("final");});
+$("retryBtn").addEventListener("click",()=>startQuiz(true));
+</script>
+</body>
+</html>
