@@ -1,0 +1,2 @@
+# Nova-1
+DIAGNOSTIK ALJABAR
